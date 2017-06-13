@@ -3,22 +3,28 @@
 
 # ML Security Application Firewall
 
-This Wiki describes the efforts to develop efficient to build AI/ML Firewall or ML module for existing SIEM  
+This Wiki describes the efforts to develop efficient  AI/ML Firewall or  ML module for existing SIEM  
 
 ## Objective
 
-The ML security should: Preform ML over already normalized logs, so that 
+The ML security should using already normalized logs/events, so that 
 - Evaluate near realtime if event is triggered by intruder. The output can be probability coefficient.
 - Collect a feedback from security operator(analyst) and re-evaluate (train) 
-- Can look at history event and perform taring of the ML core – ideal with as less as possible label data.
+- Can look at history event and perform training of the ML core – ideal with as less as possible label data. The training can be do on the fly or in batch jobs
 - Label data is gather mostly 
-  - during the internal tests with the assumption that there are no intruders at this point. This log are marked from the system, like today is testing on environment A.
+  - during the internal tests with the assumption that there are no intruders at this point. These logs are marked from the system, like today is testing on environment AB.
   - Honeypots – every serious application has honeypots that generate label data of attacks.
   - Security analyst feedback – every potential security event is shown to operator(s) that have ultimate decision if threat or not. (block or allow). This generate labeled data as well
   - external threat feeds from IP reputation service, etc
-- Use multiple methods depending of the using company. The software will be used from universities, telcos etc with complicity different profile.
-- Can have delayed reaction time, where withing long period is given more accurate information, like 12h
+- Use multiple ML methods depending of the using company. The software will be used from universities, telcos etc with complicity different profile.
+- Can have multiple mode of operation (realtime, fast, slow) 
+  -  realtime - high speed and low precision 
+   - 3 min result- fast and medium accuracy
+   - 5h evaluation but hight precision
+- Evaluation history and roll back - time machine for investigations
 - Enrichment with external threat services. 
+- Audit log 
+- 4 Eyes principle, escalation processes. An alarm can not be just clicked alway
 
 ### Expected ideal case
 
